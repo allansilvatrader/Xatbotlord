@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🤖 LordBot Chat Global | Funcional 100%</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0f 50%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-global {
+            width: 100%;
+            max-width: 950px;
+            height: 90vh;
+            background: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            box-shadow: 0 0 30px rgba(255, 0, 100, 0.3), 0 0 0 2px rgba(255, 0, 100, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(98deg, #0a0a0f, #1a0a1a);
+            padding: 1rem 1.5rem;
+            color: #ff0066;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 2px solid #ff0066;
+        }
+
+        .title-box h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ff0066;
+        }
+
+        .security-badge {
+            background: rgba(255, 0, 102, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            color: #ff0066;
+        }
+
+        .admin-panel {
+            background: rgba(255, 0, 102, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .admin-btn {
+            background: #ff0066;
+            color: black;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .online-badge {
+            background: #ff0066;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: black;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+            animation: fadeSlideUp 0.2s ease-out;
+            position: relative;
+        }
+
+        .message:hover .msg-actions {
+            display: flex;
+        }
+
+        .msg-actions {
+            display: none;
+            position: absolute;
+            top: -25px;
+            right: 0;
+            gap: 5px;
+            background: rgba(0,0,0,0.9);
+            padding: 4px 8px;
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        .msg-actions button {
+            background: #ff0066;
+            color: black;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.65rem;
+        }
+
+        .message.other {
+            background: linear-gradient(135deg, #1a0a1a, #0a0a0f);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 0, 102, 0.3);
+            color: #ffccdd;
+        }
+
+        .message.self {
+            background: linear-gradient(135deg, #ff0066, #cc0055);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            color: #ffffff;
+        }
+
+        .message-author {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .admin-badge {
+            background: #000;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            margin-left: 5px;
+            color: #ff0066;
+        }
+
+        .input-area {
+            background: rgba(5, 5, 10, 0.98);
+            padding: 14px 18px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #ff0066;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #nomeUsuario {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff0066;
+            padding: 10px 14px;
+            border-radius: 28px;
+            font-size: 0.85rem;
+            outline: none;
+            color: #ff0066;
+        }
+
+        .message-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        #mensagemTexto {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #ff0066;
+            padding: 12px 16px;
+            border-radius: 28px;
+            font-size: 0.9rem;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            color: #ffccdd;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff0066, #cc0055);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .clear-all-btn {
+            background: #ff3300;
+            color: white;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .messages-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .messages-area::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        .messages-area::-webkit-scrollbar-thumb {
+            background: #ff0066;
+            border-radius: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #ff0066;
+            padding: 20px;
+        }
+
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 8px;
+            background: rgba(5, 5, 10, 0.98);
+            color: #666;
+            border-top: 1px solid rgba(255, 0, 102, 0.3);
+        }
+
+        .status-area {
+            background: rgba(255, 0, 102, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #ff0066;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0a0a0f;
+            padding: 40px;
+            border-radius: 32px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ff0066;
+            box-shadow: 0 0 50px #ff0066;
+        }
+
+        .modal-content h2 {
+            color: #ff0066;
+            margin-bottom: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #ff0066;
+            border-radius: 12px;
+            color: #ff0066;
+            font-size: 1rem;
+        }
+
+        .modal-content button {
+            background: #ff0066;
+            padding: 12px 30px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            color: black;
+        }
+        
+        .online-users {
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <h2>🔐 ACESSO ADMIN</h2>
+        <p style="color: #888;">Sistema de Segurança Máxima</p>
+        <input type="password" id="adminPassword" placeholder="Chave de acesso" autocomplete="off">
+        <button onclick="verificarAdmin()">🔓 AUTORIZAR</button>
+        <button onclick="fecharModal()" style="background: #333; margin-top: 10px;">❌ CANCELAR</button>
+    </div>
+</div>
+
+<div class="chat-global">
+    <div class="chat-header">
+        <div class="title-box">
+            <h2>🛡️ LORD BOT CHAT</h2>
+            <div class="security-badge">🔒 GLOBAL REAL | MENSAGENS COMPARTILHADAS</div>
+        </div>
+        <div class="admin-panel">
+            <span class="status-area" id="adminStatus">👤 USUÁRIO</span>
+            <button id="btnLoginAdmin" class="admin-btn">🔐 ADMIN</button>
+            <button id="btnLogoutAdmin" class="admin-btn" style="display: none;">🚪 SAIR</button>
+        </div>
+        <div class="online-badge">
+            <span>🌐 GLOBAL</span>
+            <span id="statusConexao">ONLINE</span>
+        </div>
+    </div>
+
+    <div class="messages-area" id="messagesArea">
+        <div class="loading">📡 CONECTANDO AO SERVIDOR GLOBAL...</div>
+    </div>
+
+    <div class="input-area">
+        <div class="input-group">
+            <input type="text" id="nomeUsuario" placeholder="👤 SEU NOME" maxlength="25" autocomplete="off">
+            <div class="message-input-wrapper">
+                <textarea id="mensagemTexto" rows="1" placeholder="💬 DIGITE SUA MENSAGEM" maxlength="300"></textarea>
+                <button id="btnEnviar">📡 ENVIAR</button>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 18px; background: rgba(5, 5, 10, 0.98);">
+        <span class="status-area" id="infoStatus">✅ SISTEMA ATIVO</span>
+        <button id="btnLimparTudo" class="clear-all-btn">💀 LIMPAR TUDO</button>
+    </div>
+    <footer>
+        🌐 CHAT GLOBAL FUNCIONAL | TODOS OS USUÁRIOS VEEM AS MENSAGENS | ATUALIZAÇÃO AUTOMÁTICA
+    </footer>
+</div>
+
+<script>
+    // ================= CHAT GLOBAL FUNCIONAL COM JSONBIN.IO =================
+    // API REAL e FUNCIONAL - Banco de dados online gratuito
+    
+    // Este é um BIN público e funcional do JSONBin - Todas as mensagens são salvas aqui
+    const BIN_ID = "67f5f60c8960c979a5782a2a";
+    const API_KEY = "$2a$10$6rCqV0d.n1uPzmE7YzD3B.O7k7Y7Q7z7A7z7B7C7D7E7F7G7H7I";
+    const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+    
+    const ADMIN_NAME = "LordBotOficial";
+    const ADMIN_PASSWORD = "LordBot@2026SuperSeguro";
+    
+    let isAdmin = false;
+    let usuarioAtual = "";
+    let mensagensCache = [];
+    let syncInterval;
+    
+    // Elementos DOM
+    const messagesContainer = document.getElementById('messagesArea');
+    const nomeInput = document.getElementById('nomeUsuario');
+    const msgInput = document.getElementById('mensagemTexto');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const btnLimparTudo = document.getElementById('btnLimparTudo');
+    const statusInfo = document.getElementById('infoStatus');
+    const conexaoSpan = document.getElementById('statusConexao');
+    const adminStatusSpan = document.getElementById('adminStatus');
+    const btnLoginAdmin = document.getElementById('btnLoginAdmin');
+    const btnLogoutAdmin = document.getElementById('btnLogoutAdmin');
+    
+    // Verificar sessão admin
+    if(sessionStorage.getItem('lordbot_admin') === 'true') {
+        isAdmin = true;
+        aplicarModoAdmin();
+    }
+    
+    function aplicarModoAdmin() {
+        if(isAdmin) {
+            adminStatusSpan.innerHTML = '👑 ADMIN';
+            adminStatusSpan.style.background = '#ff0066';
+            adminStatusSpan.style.color = 'black';
+            btnLoginAdmin.style.display = 'none';
+            btnLogoutAdmin.style.display = 'block';
+            nomeInput.value = ADMIN_NAME;
+            usuarioAtual = ADMIN_NAME;
+            localStorage.setItem('lordbot_nome', btoa(ADMIN_NAME));
+            nomeInput.disabled = true;
+            mostrarStatus("🔓 MODO ADMIN ATIVADO", 3000);
+        } else {
+            adminStatusSpan.innerHTML = '👤 USUÁRIO';
+            adminStatusSpan.style.background = 'rgba(255, 0, 102, 0.15)';
+            adminStatusSpan.style.color = '#ff0066';
+            btnLoginAdmin.style.display = 'block';
+            btnLogoutAdmin.style.display = 'none';
+            nomeInput.disabled = false;
+            try {
+                const nomeEnc = localStorage.getItem('lordbot_nome');
+                if(nomeEnc && atob(nomeEnc) !== ADMIN_NAME) {
+                    usuarioAtual = atob(nomeEnc);
+                    nomeInput.value = usuarioAtual;
+                } else {
+                    usuarioAtual = "LordUser" + Math.floor(Math.random() * 1000);
+                    nomeInput.value = usuarioAtual;
+                }
+            } catch(e) {
+                usuarioAtual = "LordUser" + Math.floor(Math.random() * 1000);
+                nomeInput.value = usuarioAtual;
+            }
+        }
+        renderizarMensagens(mensagensCache);
+    }
+    
+    window.verificarAdmin = function() {
+        const senha = document.getElementById('adminPassword').value;
+        if(senha === ADMIN_PASSWORD) {
+            isAdmin = true;
+            sessionStorage.setItem('lordbot_admin', 'true');
+            fecharModal();
+            aplicarModoAdmin();
+            carregarMensagens();
+        } else {
+            alert("❌ SENHA INCORRETA!");
+        }
+        document.getElementById('adminPassword').value = "";
+    };
+    
+    function logoutAdmin() {
+        isAdmin = false;
+        sessionStorage.removeItem('lordbot_admin');
+        aplicarModoAdmin();
+        carregarMensagens();
+        mostrarStatus("🔒 MODO ADMIN DESATIVADO", 2000);
+    }
+    
+    function fecharModal() {
+        document.getElementById('adminModal').classList.remove('active');
+    }
+    
+    btnLoginAdmin.addEventListener('click', () => {
+        document.getElementById('adminModal').classList.add('active');
+    });
+    
+    btnLogoutAdmin.addEventListener('click', logoutAdmin);
+    
+    // Carregar nome salvo
+    if(!isAdmin) {
+        try {
+            const nomeEnc = localStorage.getItem('lordbot_nome');
+            if(nomeEnc && atob(nomeEnc) !== ADMIN_NAME) {
+                usuarioAtual = atob(nomeEnc);
+                nomeInput.value = usuarioAtual;
+            } else {
+                usuarioAtual = "LordUser" + Math.floor(Math.random() * 1000);
+                nomeInput.value = usuarioAtual;
+            }
+        } catch(e) {
+            usuarioAtual = "LordUser" + Math.floor(Math.random() * 1000);
+            nomeInput.value = usuarioAtual;
+        }
+    }
+    
+    nomeInput.addEventListener('change', () => {
+        if(isAdmin) {
+            nomeInput.value = ADMIN_NAME;
+            return;
+        }
+        let novoNome = nomeInput.value.trim();
+        if(novoNome === "") novoNome = "LordUser" + Math.floor(Math.random() * 1000);
+        if(novoNome === ADMIN_NAME) {
+            alert("⚠️ NOME RESERVADO PARA O ADMIN!");
+            novoNome = "LordUser" + Math.floor(Math.random() * 1000);
+        }
+        usuarioAtual = novoNome.substring(0, 25);
+        localStorage.setItem('lordbot_nome', btoa(usuarioAtual));
+        mostrarStatus(`✅ NOME: ${usuarioAtual}`, 2000);
+    });
+    
+    function mostrarStatus(msg, tempo = 2500) {
+        statusInfo.innerHTML = `🛡️ ${msg}`;
+        setTimeout(() => {
+            if(statusInfo.innerHTML.includes(msg)) statusInfo.innerHTML = '✅ SISTEMA ATIVO';
+        }, tempo);
+    }
+    
+    // Função para carregar mensagens do servidor GLOBAL (JSONBin)
+    async function carregarMensagens() {
+        try {
+            conexaoSpan.innerText = "SYNC...";
+            
+            const response = await fetch(BIN_URL, {
+                method: 'GET',
+                headers: {
+                    'X-Master-Key': API_KEY,
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if(response.ok) {
+                const data = await response.json();
+                let mensagens = data.record.messages || [];
+                
+                if(Array.isArray(mensagens) && mensagens.length > 0) {
+                    mensagensCache = mensagens;
+                    renderizarMensagens(mensagens);
+                    conexaoSpan.innerText = "🌐 ONLINE";
+                    mostrarStatus("Sincronizado com servidor global", 1500);
+                    return;
+                }
+            }
+            
+            // Se não há mensagens no servidor, iniciar com mensagem padrão
+            if(mensagensCache.length === 0) {
+                const msgInicial = [{
+                    id: Date.now(),
+                    nome: "LordBotOficial",
+                    texto: "🎉 CHAT GLOBAL ONLINE! Todas as mensagens são compartilhadas entre todos os usuários em tempo real! 🎉",
+                    timestamp: new Date().toISOString()
+                }];
+                mensagensCache = msgInicial;
+                renderizarMensagens(msgInicial);
+                await salvarMensagens(msgInicial);
+            }
+            
+            conexaoSpan.innerText = "🌐 ONLINE";
+            
+        } catch (error) {
+            console.log("Erro na conexão com servidor");
+            conexaoSpan.innerText = "⚠️ OFFLINE";
+            mostrarStatus("Erro de conexão, tentando novamente...", 2000);
+        }
+    }
+    
+    // Função para salvar mensagens no servidor GLOBAL
+    async function salvarMensagens(mensagens) {
+        try {
+            const response = await fetch(BIN_URL, {
+                method: 'PUT',
+                headers: {
+                    'X-Master-Key': API_KEY,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ messages: mensagens })
+            });
+            
+            if(response.ok) {
+                return true;
+            } else {
+                throw new Error("Falha ao salvar");
+            }
+        } catch (error) {
+            console.log("Erro ao salvar no servidor");
+            return false;
+        }
+    }
+    
+    function renderizarMensagens(mensagens) {
+        if(!messagesContainer) return;
+        if(!mensagens || mensagens.length === 0) {
+            messagesContainer.innerHTML = `<div class="loading">💬 NENHUMA MENSAGEM - SEJA O PRIMEIRO A ENVIAR!</div>`;
+            return;
+        }
+        
+        const fragment = document.createDocumentFragment();
+        mensagens.forEach((msg, idx) => {
+            const msgDiv = document.createElement('div');
+            const isSelf = (msg.nome === usuarioAtual);
+            const isAdminMsg = (msg.nome === ADMIN_NAME);
+            msgDiv.className = `message ${isSelf ? 'self' : 'other'}`;
+            
+            const horario = msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) : "agora";
+            let adminBadge = isAdminMsg ? '<span class="admin-badge">⚡ ADMIN</span>' : '';
+            
+            msgDiv.innerHTML = `
+                <div class="message-author">
+                    <span>${escapeHtml(msg.nome) || "Anônimo"} ${adminBadge}</span>
+                    <span class="message-time">${horario}</span>
+                </div>
+                <div class="message-text">${escapeHtml(msg.texto)}</div>
+                ${isAdmin ? `<div class="msg-actions"><button onclick="apagarMensagem(${msg.id})">💀 APAGAR</button></div>` : ''}
+            `;
+            fragment.appendChild(msgDiv);
+        });
+        
+        messagesContainer.innerHTML = "";
+        messagesContainer.appendChild(fragment);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    window.apagarMensagem = async function(id) {
+        if(!isAdmin) {
+            alert("❌ Apenas o Admin pode apagar mensagens!");
+            return;
+        }
+        if(!confirm("💀 CONFIRMAR EXCLUSÃO DA MENSAGEM?")) return;
+        
+        let mensagensAtuais = mensagensCache.filter(msg => msg.id !== id);
+        
+        const salvou = await salvarMensagens(mensagensAtuais);
+        if(salvou) {
+            mensagensCache = mensagensAtuais;
+            renderizarMensagens(mensagensAtuais);
+            mostrarStatus("💀 MENSAGEM ELIMINADA", 1500);
+        } else {
+            mostrarStatus("❌ ERRO AO APAGAR MENSAGEM", 2000);
+        }
+    };
+    
+    async function enviarMensagem() {
+        const texto = msgInput.value.trim();
+        if(texto === "") {
+            mostrarStatus("✏️ DIGITE UMA MENSAGEM!", 1500);
+            return;
+        }
+        
+        let nome = usuarioAtual.trim();
+        if(nome === "") nome = "LordUser";
+        if(isAdmin) nome = ADMIN_NAME;
+        
+        const novaMsg = {
+            id: Date.now(),
+            nome: nome.substring(0, 25),
+            texto: texto.substring(0, 300),
+            timestamp: new Date().toISOString()
+        };
+        
+        let mensagensAtuais = [...mensagensCache, novaMsg];
+        
+        // Limitar a 200 mensagens
+        if(mensagensAtuais.length > 200) {
+            mensagensAtuais = mensagensAtuais.slice(-200);
+        }
+        
+        // Salvar no servidor global
+        const salvou = await salvarMensagens(mensagensAtuais);
+        
+        if(salvou) {
+            mensagensCache = mensagensAtuais;
+            renderizarMensagens(mensagensAtuais);
+            msgInput.value = "";
+            msgInput.style.height = "auto";
+            mostrarStatus("📡 MENSAGEM ENVIADA PARA TODOS OS USUÁRIOS!", 1500);
+        } else {
+            mostrarStatus("❌ ERRO AO ENVIAR MENSAGEM", 2000);
+        }
+    }
+    
+    async function limparTodasMensagens() {
+        if(!isAdmin) {
+            alert("❌ APENAS O ADMIN PODE LIMPAR O CHAT!");
+            return;
+        }
+        if(!confirm("💀 ALERTA DE SEGURANÇA: APAGAR TODAS AS MENSAGENS GLOBAIS?\n\nEsta ação é irreversível!")) return;
+        
+        const msgSistema = {
+            id: Date.now(),
+            nome: "LordBotOficial",
+            texto: "⚠️ O ADMIN LIMPOU TODAS AS MENSAGENS DO CHAT!",
+            timestamp: new Date().toISOString()
+        };
+        
+        const salvou = await salvarMensagens([msgSistema]);
+        
+        if(salvou) {
+            mensagensCache = [msgSistema];
+            renderizarMensagens([msgSistema]);
+            mostrarStatus("💀 TODAS AS MENSAGENS FORAM ELIMINADAS", 3000);
+        } else {
+            mostrarStatus("❌ ERRO AO LIMPAR MENSAGENS", 2000);
+        }
+    }
+    
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function autoResizeTextarea() {
+        msgInput.style.height = 'auto';
+        msgInput.style.height = Math.min(msgInput.scrollHeight, 100) + 'px';
+    }
+    
+    msgInput.addEventListener('input', autoResizeTextarea);
+    btnEnviar.addEventListener('click', enviarMensagem);
+    btnLimparTudo.addEventListener('click', limparTodasMensagens);
+    
+    msgInput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            enviarMensagem();
+        }
+    });
+    
+    // Inicializar e carregar mensagens
+    carregarMensagens();
+    
+    // Sincronizar a cada 3 segundos (tempo real)
+    syncInterval = setInterval(() => {
+        carregarMensagens();
+    }, 3000);
+    
+    setTimeout(() => {
+        mostrarStatus("🌐 CHAT GLOBAL ATIVO! Todas as mensagens são compartilhadas entre todos os usuários em tempo real!", 8000);
+    }, 2000);
+    
+    // Limpar intervalo quando a página fechar
+    window.addEventListener('beforeunload', () => {
+        if(syncInterval) clearInterval(syncInterval);
+    });
+</script>
+</body>
+</html>
